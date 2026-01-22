@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Award, Users, Clock, CheckCircle2 } from 'lucide-react';
+import { Award, Users, Clock, CheckCircle2, Crown } from 'lucide-react';
 
 const features = [
   {
@@ -26,14 +26,18 @@ const features = [
 
 const WhyChooseUs = () => {
   return (
-    <section id="about" className="py-24 bg-navy-dark relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
+    <section id="about" className="py-28 bg-premium-gradient relative overflow-hidden">
+      {/* Premium Background Pattern */}
+      <div className="absolute inset-0 opacity-[0.03]">
         <div className="absolute inset-0" style={{
           backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
-          backgroundSize: '40px 40px',
+          backgroundSize: '50px 50px',
         }} />
       </div>
+      
+      {/* Decorative glow */}
+      <div className="absolute top-1/4 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-1/4 w-64 h-64 bg-gold/3 rounded-full blur-2xl" />
 
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -44,30 +48,45 @@ const WhyChooseUs = () => {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-gold font-medium text-sm tracking-widest uppercase mb-4 block">
-              Why Choose Us
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-gold/30 mb-6">
+              <Crown className="w-4 h-4 text-gold" />
+              <span className="text-gold font-medium text-sm tracking-wide">Why Choose Us</span>
+            </div>
+            
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6 leading-tight">
               Your Trusted Partner in{' '}
-              <span className="text-gradient-gold">Financial Success</span>
+              <span className="relative inline-block">
+                <span className="text-gradient-gold">Financial Excellence</span>
+                <motion.span 
+                  className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-gold via-gold-light to-transparent rounded-full"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                />
+              </span>
             </h2>
-            <p className="text-primary-foreground/70 text-lg leading-relaxed mb-8">
+            
+            <p className="text-primary-foreground/70 text-lg leading-relaxed mb-10 font-light">
               At First Call Advisory, we combine deep industry knowledge with personalized attention 
               to deliver solutions that drive real results. Our commitment to excellence has made us 
               a trusted partner for businesses and individuals alike.
             </p>
 
             {/* Trust Badges */}
-            <div className="flex flex-wrap gap-4">
-              <div className="px-4 py-2 rounded-full bg-gold/10 border border-gold/30">
-                <span className="text-gold text-sm font-medium">Certified Advisors</span>
-              </div>
-              <div className="px-4 py-2 rounded-full bg-gold/10 border border-gold/30">
-                <span className="text-gold text-sm font-medium">100% Confidential</span>
-              </div>
-              <div className="px-4 py-2 rounded-full bg-gold/10 border border-gold/30">
-                <span className="text-gold text-sm font-medium">Results Driven</span>
-              </div>
+            <div className="flex flex-wrap gap-3">
+              {['Certified Advisors', '100% Confidential', 'Results Driven'].map((badge, index) => (
+                <motion.div
+                  key={badge}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.1 * index }}
+                  className="px-5 py-2.5 rounded-full glass border border-gold/30 hover:border-gold/50 transition-colors cursor-default"
+                >
+                  <span className="text-gold text-sm font-semibold">{badge}</span>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
 
@@ -77,7 +96,7 @@ const WhyChooseUs = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-5"
           >
             {features.map((feature, index) => (
               <motion.div
@@ -86,17 +105,19 @@ const WhyChooseUs = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="p-6 rounded-2xl bg-navy-light/30 backdrop-blur-sm border border-navy-light/20 hover:border-gold/30 transition-all duration-300"
+                className="group"
               >
-                <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4">
-                  <feature.icon className="w-6 h-6 text-gold" />
+                <div className="p-6 rounded-2xl glass border border-primary-foreground/10 hover:border-gold/40 transition-all duration-500 hover:shadow-gold-glow">
+                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-gold/20 to-gold/5 border border-gold/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-500">
+                    <feature.icon className="w-7 h-7 text-gold" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-primary-foreground mb-2 group-hover:text-gold transition-colors duration-300">
+                    {feature.title}
+                  </h3>
+                  <p className="text-primary-foreground/60 text-sm leading-relaxed">
+                    {feature.description}
+                  </p>
                 </div>
-                <h3 className="font-display text-lg font-semibold text-primary-foreground mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-primary-foreground/60 text-sm leading-relaxed">
-                  {feature.description}
-                </p>
               </motion.div>
             ))}
           </motion.div>

@@ -52,23 +52,33 @@
     /* Custom tokens for advisory theme */
     --navy: 220 60% 20%;
     --navy-light: 220 50% 30%;
-    --navy-dark: 220 65% 12%;
+    --navy-dark: 220 65% 10%;
     --gold: 42 85% 55%;
-    --gold-light: 42 90% 70%;
-    --gold-dark: 42 80% 45%;
+    --gold-light: 45 95% 72%;
+    --gold-dark: 38 80% 42%;
     --charcoal: 220 10% 25%;
     --charcoal-light: 220 10% 40%;
+    
+    /* Premium accent colors */
+    --champagne: 40 60% 92%;
+    --platinum: 220 15% 75%;
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(220 65% 12%) 0%, hsl(220 50% 25%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(42 85% 55%) 0%, hsl(42 90% 65%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 25% 98%) 100%);
+    /* Premium Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220 65% 8%) 0%, hsl(220 55% 18%) 50%, hsl(220 50% 25%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 80% 45%) 0%, hsl(42 85% 55%) 50%, hsl(45 95% 68%) 100%);
+    --gradient-gold-shimmer: linear-gradient(90deg, hsl(42 85% 55%) 0%, hsl(45 95% 72%) 50%, hsl(42 85% 55%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 30% 98%) 50%, hsl(220 25% 96%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.1) 0%, hsl(0 0% 100% / 0.05) 100%);
+    --gradient-premium: linear-gradient(135deg, hsl(220 65% 10%) 0%, hsl(220 60% 15%) 100%);
 
-    /* Shadows */
+    /* Premium Shadows */
     --shadow-sm: 0 2px 8px hsl(220 60% 20% / 0.06);
-    --shadow-md: 0 4px 16px hsl(220 60% 20% / 0.08);
-    --shadow-lg: 0 8px 32px hsl(220 60% 20% / 0.12);
-    --shadow-gold: 0 4px 20px hsl(42 85% 55% / 0.3);
+    --shadow-md: 0 4px 20px hsl(220 60% 20% / 0.1);
+    --shadow-lg: 0 12px 40px hsl(220 60% 20% / 0.15);
+    --shadow-xl: 0 20px 60px hsl(220 60% 20% / 0.2);
+    --shadow-gold: 0 8px 30px hsl(42 85% 55% / 0.35);
+    --shadow-gold-intense: 0 12px 40px hsl(42 85% 55% / 0.5);
+    --shadow-inner-glow: inset 0 1px 0 0 hsl(0 0% 100% / 0.1);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -138,7 +148,7 @@
 @layer components {
   .text-gradient-gold {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(42 85% 55%) 0%, hsl(42 90% 70%) 100%);
+    background-image: linear-gradient(135deg, hsl(38 80% 45%) 0%, hsl(42 85% 55%) 35%, hsl(45 95% 72%) 100%);
   }
 
   .bg-hero-gradient {
@@ -149,12 +159,96 @@
     background: var(--gradient-card);
   }
 
+  .bg-premium-gradient {
+    background: var(--gradient-premium);
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: linear-gradient(135deg, hsl(0 0% 100% / 0.1) 0%, hsl(0 0% 100% / 0.05) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .glass-dark {
+    background: linear-gradient(135deg, hsl(220 60% 15% / 0.6) 0%, hsl(220 60% 10% / 0.4) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+  }
+
   .shadow-elegant {
     box-shadow: var(--shadow-lg);
   }
 
+  .shadow-premium {
+    box-shadow: var(--shadow-xl), var(--shadow-inner-glow);
+  }
+
   .shadow-gold-glow {
     box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-gold-intense {
+    box-shadow: var(--shadow-gold-intense);
+  }
+
+  /* Premium border glow */
+  .border-glow-gold {
+    position: relative;
+  }
+
+  .border-glow-gold::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(42 85% 55% / 0.5), hsl(45 95% 72% / 0.3), hsl(42 85% 55% / 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Shimmer effect */
+  .shimmer-gold {
+    background: linear-gradient(90deg, 
+      hsl(42 85% 55%) 0%, 
+      hsl(45 95% 72%) 25%, 
+      hsl(42 85% 55%) 50%, 
+      hsl(45 95% 72%) 75%, 
+      hsl(42 85% 55%) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* Premium card hover */
+  .premium-card {
+    @apply relative overflow-hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .premium-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.05), transparent);
+    transition: left 0.7s ease;
+  }
+
+  .premium-card:hover::before {
+    left: 100%;
+  }
+
+  .premium-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
   }
 }
 

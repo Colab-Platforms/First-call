@@ -33,25 +33,19 @@ const Footer = () => {
           </p>
           <Button variant="advisory" size="xl" className="shadow-gold-intense hover:scale-105 transition-all duration-300">
             <Phone className="w-5 h-5 mr-2" />
-            Book Free Consultation
+            Contact Us
           </Button>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Company Info */}
           <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold via-gold-light to-gold-dark flex items-center justify-center shadow-gold-glow">
-                <span className="font-display font-bold text-navy-dark text-xl">FC</span>
-              </div>
-              <div>
-                <span className="font-display text-lg font-semibold text-primary-foreground block">
-                  First Call
-                </span>
-                <span className="font-display text-sm text-gold">
-                  Advisory
-                </span>
-              </div>
+           <div className="flex items-center gap-3">
+              <img 
+                src="/first-call-logo.png" 
+                alt="First Call Advisory" 
+                className="h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
             </div>
             <p className="text-primary-foreground/60 leading-relaxed mb-6 text-sm">
               Your trusted partner for expert financial guidance and business growth strategies.

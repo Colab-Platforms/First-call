@@ -1,112 +1,189 @@
-import { motion } from 'framer-motion';
-import { TrendingUp, Shield, Target, BarChart3, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { TrendingUp, Shield, Target, BarChart3, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+/**
+ * Luxury 3D Services Carousel
+ * - Navy + gold consulting aesthetic
+ * - True 3D depth using translateZ + rotateY
+ * - Auto-play with pause on hover
+ * - Active card glow + CTA
+ */
 
 const services = [
   {
-    icon: TrendingUp,
-    title: 'Financial Planning',
-    description: 'Comprehensive financial strategies tailored to your goals for sustainable growth and wealth creation.',
-    gradient: 'from-emerald-500/20 to-teal-500/20',
-  },
-  {
-    icon: Shield,
-    title: 'Risk Management',
-    description: 'Identify, assess, and mitigate risks to protect your business and investments from uncertainties.',
-    gradient: 'from-blue-500/20 to-indigo-500/20',
-  },
-  {
+    id: 1,
     icon: Target,
-    title: 'Business Strategy',
-    description: 'Data-driven strategies to scale your business, optimize operations, and maximize profitability.',
-    gradient: 'from-purple-500/20 to-pink-500/20',
+    title: 'Advisory & Legal',
+    description:
+      'Expert legal and advisory services for complex business matters, regulatory compliance, and strategic decision-making.',
+    gradient: 'from-emerald-400/20 to-teal-400/20',
+    slug: 'advisory-legal',
   },
   {
+    id: 2,
+    icon: Shield,
+    title: 'Compliance',
+    description:
+      'Comprehensive compliance solutions for all business types to ensure regulatory adherence and operational excellence.',
+    gradient: 'from-blue-400/20 to-indigo-400/20',
+    slug: 'compliance',
+  },
+  {
+    id: 3,
+    icon: TrendingUp,
+    title: 'M&A Services',
+    description:
+      'Expert M&A and transaction advisory services for strategic business combinations and value creation.',
+    gradient: 'from-purple-400/20 to-pink-400/20',
+    slug: 'ma-services',
+  },
+  {
+    id: 4,
     icon: BarChart3,
-    title: 'Market Analysis',
-    description: 'In-depth market research and analysis to identify opportunities and stay ahead of competition.',
-    gradient: 'from-orange-500/20 to-amber-500/20',
+    title: 'Fundraising & Investment',
+    description:
+      'Comprehensive fundraising and investment advisory solutions for global capital market access and strategic growth.',
+    gradient: 'from-amber-400/20 to-orange-400/20',
+    slug: 'fundraising-investment',
+  },
+  {
+    id: 5,
+    icon: BarChart3,
+    title: 'Corporate Restructuring',
+    description:
+      'Strategic restructuring solutions for organizational efficiency, value optimization, and business transformation.',
+    gradient: 'from-rose-400/20 to-red-400/20',
+    slug: 'corporate-restructuring',
   },
 ];
 
-const ServicesSection = () => {
+const getCardStyle = (offset) => {
+  if (offset === 0)
+    return 'translate-z-[320px] scale-100 opacity-100 z-30';
+
+  if (offset === -1)
+    return '-translate-x-[42%] translate-z-[40px] rotate-y-[28deg] scale-90 opacity-60 z-20';
+
+  if (offset === 1)
+    return 'translate-x-[42%] translate-z-[40px] rotate-y-[-28deg] scale-90 opacity-60 z-20';
+
+  if (offset < -1)
+    return '-translate-x-[80%] translate-z-[-300px] scale-75 opacity-20 z-10';
+
+  if (offset > 1)
+    return 'translate-x-[80%] translate-z-[-300px] scale-75 opacity-20 z-10';
+};
+
+const CarouselCard = ({ item, offset, isActive, onClick, onNavigate }) => {
+  const Icon = item.icon;
+
+  const handleClick = () => {
+    onClick();
+    if (isActive && onNavigate) {
+      onNavigate(item.slug);
+    }
+  };
+
   return (
-    <section id="services" className="py-28 bg-background relative overflow-hidden">
-      {/* Decorative background */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-gold/3 rounded-full blur-3xl -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-64 h-64 bg-navy/10 rounded-full blur-3xl" />
-
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/10 border border-gold/20 mb-6"
-          >
-            <Sparkles className="w-4 h-4 text-gold" />
-            <span className="text-gold font-medium text-sm tracking-wide">Our Expertise</span>
-          </motion.div>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Premium <span className="text-gradient-gold">Services</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg font-light">
-            Delivering world-class advisory services that drive exceptional results and create lasting value.
-          </p>
-        </motion.div>
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group"
-            >
-              <div className="premium-card h-full p-8 rounded-2xl bg-card border border-border hover:border-gold/40 transition-all duration-500">
-                {/* Icon with gradient background */}
-                <div className={`relative w-16 h-16 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500`}>
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-navy to-navy-light opacity-90" />
-                  <service.icon className="relative w-8 h-8 text-gold" />
-                </div>
-
-                {/* Content */}
-                <h3 className="font-display text-xl font-semibold text-foreground mb-3 group-hover:text-gold transition-colors duration-300">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
-                  {service.description}
-                </p>
-
-                {/* Link */}
-                <a
-                  href="#contact"
-                  className="inline-flex items-center text-gold font-medium text-sm group/link"
-                >
-                  <span className="relative">
-                    Learn More
-                    <span className="absolute bottom-0 left-0 w-0 h-px bg-gold group-hover/link:w-full transition-all duration-300" />
-                  </span>
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover/link:translate-x-1 transition-transform duration-300" />
-                </a>
-              </div>
-            </motion.div>
-          ))}
+    <div
+      onClick={handleClick}
+      className={`
+        absolute w-[320px] h-[460px] rounded-[28px]
+        bg-white/10 backdrop-blur-2xl border border-white/20
+        transition-all duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]
+        cursor-pointer
+        ${getCardStyle(offset)}
+        ${isActive ? 'shadow-[0_0_80px_rgba(212,175,55,0.25)]' : ''}
+      `}
+    >
+      <div className={`h-full p-8 rounded-[28px] bg-gradient-to-br ${item.gradient}`}>
+        <div className="mb-6 p-4 rounded-xl bg-white/10 w-fit">
+          <Icon className="w-10 h-10 text-white" strokeWidth={1.5} />
         </div>
+
+        <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
+
+        <p className="text-sm text-white/75 leading-relaxed">
+          {item.description}
+        </p>
+
+        {isActive && (
+          <button className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#d4af37]">
+            Explore Service <ArrowRight size={16} />
+          </button>
+        )}
       </div>
-    </section>
+    </div>
   );
 };
 
-export default ServicesSection;
+export default function Carousel3D() {
+  const [active, setActive] = useState(0);
+  const intervalRef = useRef(null);
+  const navigate = useNavigate();
+  const total = services.length;
+
+  const offsetFromActive = (index) => {
+    let diff = index - active;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  };
+
+  const handleNavigate = (slug: string) => {
+    navigate(`/${slug}`);
+  };
+
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      setActive((prev) => (prev + 1) % total);
+    }, 4000);
+
+    return () => clearInterval(intervalRef.current);
+  }, [total]);
+
+  return (
+    <section
+      className="relative min-h-screen bg-[#0b1324] text-white flex flex-col items-center justify-center overflow-hidden"
+      style={{ perspective: '2200px' }}
+    >
+      {/* Header */}
+      <div className="text-center mb-12">
+        <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-[#d4af37] to-[#f5d77a] bg-clip-text text-transparent">
+          Our Advisory Services
+        </h1>
+        <p className="text-white/60 max-w-xl">
+          High-impact corporate, financial, and strategic solutions crafted for long-term growth.
+        </p>
+      </div>
+
+      {/* Carousel */}
+      <div
+        className="relative w-full h-[520px] flex items-center justify-center"
+        style={{ transformStyle: 'preserve-3d' }}
+        onMouseEnter={() => clearInterval(intervalRef.current)}
+        onMouseLeave={() =>
+          (intervalRef.current = setInterval(
+            () => setActive((p) => (p + 1) % total),
+            4000
+          ))
+        }
+      >
+        {services.map((item, index) => {
+          const offset = offsetFromActive(index);
+          return (
+            <CarouselCard
+              key={item.id}
+              item={item}
+              offset={offset}
+              isActive={offset === 0}
+              onClick={() => setActive(index)}
+              onNavigate={handleNavigate}
+            />
+          );
+        })}
+      </div>
+    </section>
+  );
+}
